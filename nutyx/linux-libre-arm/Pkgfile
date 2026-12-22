@@ -1,0 +1,15 @@
+description="Linux-libre kernel for ARM (unofficial NuTyX port)"
+url="https://linux-libre.fsfla.org/"
+packager="Florian Leon Steenbuck <admin@kil.ls>"
+makedepends=(bc bison curl flex gnupg kmod)
+
+name=linux-libre-arm
+version=7.3.6
+
+source=(nutyx-arm-kernel.sh)
+
+build() {
+	local target=${TARGET:-aarch64}
+	KVER=$version WORK=$SRC/work OUT=$SRC/out bash $SRC/nutyx-arm-kernel.sh $target
+	cp -a $SRC/out/$target/. $PKG/
+}

@@ -1,0 +1,5 @@
+/work/
+/out/
+/.hg/
+*.tar.xz
+*.sign

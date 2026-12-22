@@ -1,0 +1,1 @@
+../../nutyx-arm-kernel.sh
